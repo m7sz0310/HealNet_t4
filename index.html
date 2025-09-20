@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealNet CareWallet PH</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SPLASH */
+    #splash {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeOut 1s ease forwards;
+      animation-delay: 3s;
+      z-index: 10;
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+    }
+    #splash img {
+      width: 200px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    #splash h1 {
+      margin-top: 15px;
+      font-size: 1.5rem;
+      color: #1e293b;
+    }
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px #14a0d7); }
+      to   { filter: drop-shadow(0 0 20px #05b4ff); }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* LOGIN */
+    #login {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+    #login h2 {
+      margin-bottom: 15px;
+    }
+    .input-box {
+      position: relative;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    #login input {
+      padding: 10px 40px 10px 10px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #555;
+    }
+    #login button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #1f78d1;
+      color: #fff;
+      cursor: pointer;
+      width: 100%;
+    }
+    #login button:hover {
+      background: #1664ad;
+    }
+    #error {
+      color: red;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <img src="logo.jpg" alt="HealNet Logo">
+  </div>
+
+  <!-- Login Screen -->
+  <div id="login">
+    <h2>Enter Password</h2>
+    <div class="input-box">
+      <input type="password" id="password" placeholder="Enter password">
+      <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+    </div>
+    <button onclick="checkPassword()">Login</button>
+    <p id="error">Wrong password!</p>
+  </div>
+
+  <script>
+    // Show login after splash
+    setTimeout(() => {
+      document.getElementById("splash").style.display = "none";
+      document.getElementById("login").style.display = "flex";
+    }, 4000);
+
+    // Show/Hide password toggle
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+      togglePassword.classList.toggle("fa-eye-slash");
+    });
+
+    // Password check
+    function checkPassword() {
+      const pass = passwordInput.value;
+      if (pass === "100309") { // ✅ change this to your real password
+        window.location.href = "index.html"; // Redirect to home
+      } else {
+        document.getElementById("error").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

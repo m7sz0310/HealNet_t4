@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - HealNet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Transactions</h1>
+    <button id="darkToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <!-- Transactions Section -->
+  <section class="transactions">
+    <div class="txn-card">
+      <div class="txn-left">
+        <div class="txn-icon credit"><i class="fas fa-plus"></i></div>
+        <div class="txn-info">
+          <h3>Ayuda Distribution</h3>
+          <p>Sep 15, 2025 • 10:30 AM</p>
+        </div>
+      </div>
+      <div class="txn-amount credit">+ ₱500.00</div>
+    </div>
+
+    <div class="txn-card">
+      <div class="txn-left">
+        <div class="txn-icon debit"><i class="fas fa-stethoscope"></i></div>
+        <div class="txn-info">
+          <h3>Healthcare Services</h3>
+          <p>Sep 12, 2025 • 2:45 PM</p>
+        </div>
+      </div>
+      <div class="txn-amount debit">- ₱250.00</div>
+    </div>
+
+    <div class="txn-card">
+      <div class="txn-left">
+        <div class="txn-icon debit"><i class="fas fa-shopping-cart"></i></div>
+        <div class="txn-info">
+          <h3>Medicine Purchase</h3>
+          <p>Sep 10, 2025 • 5:20 PM</p>
+        </div>
+      </div>
+      <div class="txn-amount debit">- ₱120.00</div>
+    </div>
+
+    <div class="txn-card">
+      <div class="txn-left">
+        <div class="txn-icon credit"><i class="fas fa-wallet"></i></div>
+        <div class="txn-info">
+          <h3>Wallet Top-up</h3>
+          <p>Sep 8, 2025 • 8:10 AM</p>
+        </div>
+      </div>
+      <div class="txn-amount credit">+ ₱1000.00</div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="home.html"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="inbox.html"><i class="fas fa-envelope"></i><span>Inbox</span></a>
+    <a href="qr.html" class="qr-button"><i class="fas fa-qrcode"></i></a>
+    <a href="transactions.html" class="active"><i class="fas fa-receipt"></i><span>Transactions</span></a>
+    <a href="profile.html"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

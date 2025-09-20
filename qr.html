@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR - HealNet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    .qr-box {
+      background: var(--card-bg, #fff);
+      padding: 20px;
+      margin: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    #qrcode {
+      margin: 20px auto;
+      display: none;
+      justify-content: center;
+    }
+
+    #reader {
+      margin: 20px auto;
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #007bff;
+      color: white;
+    }
+
+    .btn.stop {
+      background: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-qrcode"></i> My QR</h1>
+    <button id="darkToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <!-- QR Generator -->
+  <section class="qr-box">
+    <h2>Your QR Code</h2>
+    <button class="btn" id="generateBtn">Generate QR</button>
+    <div id="qrcode"></div>
+  </section>
+
+  <!-- Scanner -->
+  <section class="qr-box">
+    <h2>Scan QR</h2>
+    <button class="btn" id="startScanBtn">Start Scan</button>
+    <button class="btn stop" id="stopScanBtn" style="display:none;">Stop Scan</button>
+    <div id="reader" style="width:280px;"></div>
+    <p id="scan-result" style="margin-top:10px; font-weight:bold; color:green;"></p>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="home.html"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="inbox.html"><i class="fas fa-envelope"></i><span>Inbox</span></a>
+    <a href="qr.html" class="qr-button active"><i class="fas fa-qrcode"></i></a>
+    <a href="transactions.html"><i class="fas fa-receipt"></i><span>Transactions</span></a>
+    <a href="profile.html"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script>
+    let html5QrCode;
+
+    // Example user data (normally from login/session/database)
+    const user = {
+      id: "USER-12345",
+      name: "Juan Dela Cruz",
+      profileUrl: "https://healnet.com/profile/USER-12345"
+    };
+
+    // ✅ Generate QR with dynamic content
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const qrDiv = document.getElementById("qrcode");
+      qrDiv.innerHTML = ""; 
+      qrDiv.style.display = "flex";
+
+      // Encode user info as JSON (or just use profile link)
+      const qrData = JSON.stringify({
+        id: user.id,
+        name: user.name,
+        profile: user.profileUrl
+      });
+
+      new QRCode(qrDiv, {
+        text: qrData, // dynamic data
+        width: 180,
+        height: 180
+      });
+    });
+
+    // ✅ Start Scan when clicked
+    document.getElementById("startScanBtn").addEventListener("click", () => {
+      html5QrCode = new Html5Qrcode("reader");
+      document.getElementById("reader").style.display = "block";
+      document.getElementById("startScanBtn").style.display = "none";
+      document.getElementById("stopScanBtn").style.display = "inline-block";
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 200 },
+        decodedText => {
+          try {
+            // Try parsing JSON if scanned QR is in JSON format
+            const data = JSON.parse(decodedText);
+            document.getElementById("scan-result").innerText = 
+              `Scanned: ${data.name} (${data.id})`;
+          } catch {
+            // If not JSON, just display raw text
+            document.getElementById("scan-result").innerText = "Scanned: " + decodedText;
+          }
+        }
+      ).catch(err => console.error("Camera error:", err));
+    });
+
+    // ✅ Stop Scan
+    document.getElementById("stopScanBtn").addEventListener("click", () => {
+      if (html5QrCode) {
+        html5QrCode.stop().then(() => {
+          document.getElementById("reader").style.display = "none";
+          document.getElementById("startScanBtn").style.display = "inline-block";
+          document.getElementById("stopScanBtn").style.display = "none";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

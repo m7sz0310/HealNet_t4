@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox - HealNet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-envelope"></i> Inbox</h1>
+    <button id="darkToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <section class="inbox">
+    <div class="message-card">
+      <div class="icon success"><i class="fas fa-check-circle"></i></div>
+      <div class="msg-content">
+        <h3>Aid Approved</h3>
+        <p>₱500 has been credited to your CareWallet</p>
+        <span class="timestamp">Sep 15, 2025</span>
+      </div>
+    </div>
+
+    <div class="message-card">
+      <div class="icon info"><i class="fas fa-bullhorn"></i></div>
+      <div class="msg-content">
+        <h3>Health Update</h3>
+        <p>Free check-up available at Barangay Clinic this week</p>
+        <span class="timestamp">Sep 14, 2025</span>
+      </div>
+    </div>
+
+    <div class="message-card">
+      <div class="icon nutrition"><i class="fas fa-apple-alt"></i></div>
+      <div class="msg-content">
+        <h3>Nutrition Credits</h3>
+        <p>Milk packs ready for pickup at Zone 2 center</p>
+        <span class="timestamp">Sep 12, 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <a href="home.html"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="inbox.html" class="active"><i class="fas fa-envelope"></i><span>Inbox</span></a>
+    <a href="qr.html" class="qr-button"><i class="fas fa-qrcode"></i></a>
+    <a href="transactions.html"><i class="fas fa-receipt"></i><span>Transactions</span></a>
+    <a href="profile.html"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>

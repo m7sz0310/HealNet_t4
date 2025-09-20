@@ -1,0 +1,580 @@
+/* ==============================
+   GLOBAL THEME
+   ============================== */
+:root {
+  --bg: #f5f7fa;
+  --text: #222;
+  --card: #fff;
+  --accent: #2a7de1;
+  --accent-hover: #1a5bb8;
+  --muted: #666;
+  --shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #f5f5f5;
+  --card: #1e1e1e;
+  --accent: #4a90e2;
+  --accent-hover: #357ab8;
+  --muted: #aaa;
+  --shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 80px; /* space for bottom nav */
+}
+
+a, a:visited, a:hover, a:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header button, .back-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.back-btn {
+  margin-left: auto;
+}
+
+/* ==============================
+   HOME PAGE
+   ============================== */
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.balance-box {
+  margin: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.balance-box h2 {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  font-weight: 500;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.balance-box .amount {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.cashin-btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cashin-btn:hover {
+  background: #f1f1f1;
+  transform: translateY(-2px);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 18px;
+}
+
+.feature-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  background: var(--accent);
+  color: #fff;
+}
+
+.feature-card i {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.feature-card:hover i {
+  color: #fff;
+}
+
+.feature-card span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+
+/* ==============================
+   INBOX
+   ============================== */
+.inbox {
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+
+.message-card .icon {
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.message-card .icon.success { background: #e6f9ee; color: #27ae60; }
+.message-card .icon.info { background: #eaf2ff; color: #2a7de1; }
+.message-card .icon.nutrition { background: #fff3e6; color: #e67e22; }
+
+.msg-content h3 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.msg-content p {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ==============================
+   FEATURE SUBPAGE (Generic Box)
+   ============================== */
+.feature-page {
+  margin: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.feature-box {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  max-width: 400px;
+}
+
+.feature-box h2 {
+  margin: 12px 0;
+}
+
+.feature-box p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   PROFILE
+   ============================== */
+.profile-card {
+  margin: 18px;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.wallet-info {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.settings {
+  margin: 18px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.settings ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings li {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.settings li:last-child {
+  border-bottom: none;
+}
+
+.settings li:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ==============================
+   TRANSACTIONS (GCash style)
+   ============================== */
+.transactions {
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.txn-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.txn-card:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.txn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.txn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.txn-icon.credit { background: #27ae60; }
+.txn-icon.debit { background: #c0392b; }
+.txn-icon.info { background: #2a7de1; }
+
+.txn-info h3 {
+  font-size: 0.95rem;
+  margin: 0 0 2px;
+}
+
+.txn-info p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.txn-card:hover .txn-info p {
+  color: #f1f1f1;
+}
+
+.txn-amount {
+  font-weight: bold;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.txn-amount.credit { color: #27ae60; }
+.txn-amount.debit { color: #c0392b; }
+
+.txn-card:hover .txn-amount {
+  color: #fff;
+}
+
+/* ==============================
+   QR
+   ============================== */
+.qr-box {
+  margin: 20px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+#qrcode {
+  margin-top: 12px;
+}
+
+#reader {
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ==============================
+   BOTTOM NAVIGATION
+   ============================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--card);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+  z-index: 20;
+}
+
+.bottom-nav a {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+  flex: 1;
+}
+
+.bottom-nav a i {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 2px;
+}
+
+.bottom-nav a.active {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.bottom-nav .qr-button {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  margin-top: -28px;
+  box-shadow: var(--shadow);
+}
+
+/* ==============================
+   RESPONSIVENESS
+   ============================== */
+@media (min-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==============================
+   FEATURE PAGES (Inbox style)
+   ============================== */
+.feature-inbox {
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-inbox .feature-card-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+
+.feature-inbox .icon {
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Category Colors */
+.icon.nutrition { background: #fff3e6; color: #e67e22; }
+.icon.security { background: #eaf2ff; color: #2a7de1; }
+.icon.aid { background: #f0f9ff; color: #16a085; }
+
+.feature-inbox .content h3 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.feature-inbox .content p {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.feature-inbox .timestamp {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ==============================
+   FEATURE PAGES (Healthcare, Analytics → Transaction style)
+   ============================== */
+.feature-list {
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-list .feature-list-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.feature-list .feature-list-card:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.feature-list .card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-list .card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Category Colors */
+.card-icon.health { background: #27ae60; }
+.card-icon.meds { background: #c0392b; }
+.card-icon.lab { background: #2a7de1; }
+.card-icon.analytics { background: #8e44ad; }
+
+.feature-list .card-info h3 {
+  font-size: 0.95rem;
+  margin: 0 0 2px;
+}
+
+.feature-list .card-info p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.feature-list .card-status {
+  font-weight: bold;
+  font-size: 0.9rem;
+}

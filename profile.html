@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - HealNet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-user"></i> Profile</h1>
+    <button id="darkToggle"><i class="fas fa-moon"></i></button>
+  </header>
+
+  <section class="profile-card">
+    <img src="https://via.placeholder.com/100" alt="User Avatar" class="profile-avatar">
+    <h2>Blezyl Lloren</h2>
+    <p>Member ID: HLN-2025-0099</p>
+    <div class="wallet-info">
+      <p><strong>Wallet Balance:</strong> ₱3,250.00</p>
+      <p><strong>Nutrition Credits:</strong> ₱700</p>
+    </div>
+  </section>
+
+  <section class="settings">
+    <h2>Account Settings</h2>
+    <ul>
+      <li><i class="fas fa-lock"></i> Change Password</li>
+      <li><i class="fas fa-bell"></i> Notifications</li>
+      <li><i class="fas fa-shield-alt"></i> Security</li>
+      <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+    </ul>
+  </section>
+
+  <nav class="bottom-nav">
+    <a href="home.html"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="inbox.html"><i class="fas fa-envelope"></i><span>Inbox</span></a>
+    <a href="qr.html" class="qr-button"><i class="fas fa-qrcode"></i></a>
+    <a href="transactions.html"><i class="fas fa-receipt"></i><span>Transactions</span></a>
+    <a href="profile.html" class="active"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
